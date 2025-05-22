@@ -25,12 +25,12 @@
 
 defined('MOODLE_INTERNAL') || die();
 
-$plugin->version  = 2025043000;
+$plugin->version  = 2021120600;
 $plugin->requires  = 2022112801;        // Requires this Moodle version.
 $plugin->component = 'tool_filecheck';  // Full name of the plugin (used for diagnostics).
 $plugin->maturity = MATURITY_STABLE;
-$plugin->supported = [403, 405];
-$plugin->release = '4.5.0 (Build 2025043000)';
+$plugin->supported = [401, 402];
+$plugin->release = '4.1.0 (Build 2021120600)';
 
 // Non moodle attributes.
-$plugin->codeincrement = '4.5.0001';
+$plugin->codeincrement = '4.1.0001';
