@@ -20,7 +20,12 @@
  * @copyright  2013 Barry Oosthuizen
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
+
 namespace tool_filecheck;
+
+// Abusive PSR12 rule : adds useless spaces in string concatenation.
+// phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceBefore
+// phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceAfter
 
 use RecursiveIteratorIterator;
 use RecursiveDirectoryIterator;

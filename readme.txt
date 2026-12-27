@@ -76,7 +76,10 @@ In this file, just add the additional settings setup :
 $ADMIN->add('root', new admin_externalpage('sync', get_string('enrolname', 'enrol_sync'), "{$CFG->wwwroot}/enrol/sync/sync.php"));
 
 This will add a root level link to the sync tool. (you may choose to add it to the "server" node if you do not want it to appear 
-in root tree, but "server" is usually reserved to technical environment aspects.).  
+in root tree, but "server" is usually reserved to technical environment aspects.).
 
+=============== 2025043000 (X.X.0002) :
 
- 
+Coding style: the PSR12 operator spacing rules are now disabled at the top of the PHP files, as string concatenations are
+written without spaces. No functional change.
+Coding style: the header docblock of the PHP files is now followed by a single blank line.
