@@ -56,7 +56,7 @@ class orphan_files {
             return [];
         }
 
-        $filestodelete = unserialize($cachedrecord->filestodelete);
+        $filestodelete = unserialize_array($cachedrecord->filestodelete);
         $errors = array();
         foreach ($filestodelete as $key => $path) {
             if ($path === '/') {

@@ -74,7 +74,7 @@ if ($form->is_submitted()) {
     $data = $form->get_data();
     // Stores in DB as there may be many many much entries to just pass it by url.
     $cache = $form->store_options($data, $report->orphanedfiles);
-    $filestodelete = unserialize($cache->filestodelete);
+    $filestodelete = unserialize_array($cache->filestodelete);
     $confirmurl = new moodle_url('/admin/tool/filecheck/deleteorphans.php', array(
         'confirmdelete' => true,
         'cacheid' => $cache->id));
