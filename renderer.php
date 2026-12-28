@@ -16,6 +16,10 @@
 
 defined('MOODLE_INTERNAL') || die();
 
+// Abusive PSR12 rule : adds useless spaces in string concatenation.
+// phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceBefore
+// phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceAfter
+
 class tool_filecheck_renderer extends plugin_renderer_base {
 
     public function graphbar($value, $valuemax, $width = 300) {

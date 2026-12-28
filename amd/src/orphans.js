@@ -15,15 +15,15 @@
 
 // jshint unused: true, undef:true
 
-define(['jquery', 'core/log', 'core/config'], function($, log, cfg) {
+define(['jquery', 'core/log'], function($, log) {
 
     var filecheckorphans = {
 
         init: function() {
             $('#id_orphans_select_all_handle').bind('click', this.selectall);
             $('#id_orphans_unselect_all_handle').bind('click', this.unselectall);
-            
-            log.outut('AMD tool filecheck initialized');
+
+            log.debug('AMD tool filecheck initialized');
         },
 
         selectall: function() {
