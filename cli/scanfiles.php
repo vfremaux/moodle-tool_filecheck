@@ -25,6 +25,9 @@
 // phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceBefore
 // phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceAfter
 
+// This is a CLI entry point : config.php is loaded once the CLI environment is prepared.
+// phpcs:disable moodle.Files.MoodleInternal.MoodleInternalGlobalState
+
 global $CLI_VMOODLE_PRECHECK;
 
 define('CLI_SCRIPT', true);

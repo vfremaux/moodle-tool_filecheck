@@ -31,8 +31,6 @@ use RecursiveIteratorIterator;
 use RecursiveDirectoryIterator;
 use StdClass;
 
-defined('MOODLE_INTERNAL') || die;
-
 /**
  * Class used for finding orphaned files
  * @package    tool_filecheck

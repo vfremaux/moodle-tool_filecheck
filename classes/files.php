@@ -28,8 +28,6 @@ namespace tool_filecheck;
 // phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceBefore
 // phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceAfter
 
-defined('MOODLE_INTERNAL') || die;
-
 /**
  * Class used to delete selected orphaned files
  *
