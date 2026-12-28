@@ -90,3 +90,8 @@ Coding style: useless MOODLE_INTERNAL checks are removed from the PHP files that
 Coding style: MOODLE_INTERNAL checks are added or moved before the first instruction of the included PHP files.
 Fix: the orphan files page script no longer stops on an undefined log function (log.outut) at the end of its initialisation.
 Coding style: the JavaScript modules now pass the Moodle eslint checks.
+
+=============== 2025043000 (X.X.0004) :
+
+Security: the list of files to delete is now decoded with unserialize_array(), so that no object can be instantiated from the
+serialized data.
