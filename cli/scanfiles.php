@@ -15,8 +15,9 @@
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
 /**
+ * Scanfiles of the tool_filecheck plugin.
+ *
  * @package     tool_filecheck
- * @category    tool
  * @copyright   2016 Valery Fremaux <valery@gmail.com>
  * @license     http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
@@ -39,7 +40,7 @@ require_once(dirname(dirname(dirname(dirname(dirname(__FILE__))))).'/lib/clilib.
 
 // Now get cli options.
 
-list($options, $unrecognized) = cli_get_params(array('help' => false,
+list($options, $unrecognized) = cli_get_params(['help' => false,
                                                      'mode' => false,
                                                      'contextid' => false,
                                                      'agregator' => false,
@@ -49,8 +50,8 @@ list($options, $unrecognized) = cli_get_params(array('help' => false,
                                                      'debug' => false,
                                                      'output' => false,
                                                      'input' => false,
-                                                     'limit' => false),
-                                               array('h' => 'help',
+                                                     'limit' => false],
+                                               ['h' => 'help',
                                                      'm' => 'mode',
                                                      'c' => 'contextid',
                                                      'a' => 'agregator',
@@ -60,12 +61,12 @@ list($options, $unrecognized) = cli_get_params(array('help' => false,
                                                      'f' => 'force-decompose',
                                                      'O' => 'output',
                                                      'I' => 'input',
-                                                     'l' => 'limit')
+                                                     'l' => 'limit']
                                                );
 
 if ($unrecognized) {
     $unrecognized = implode("\n ", $unrecognized);
-    cli_error($unrecognized. " is not a recognized option\n");
+    cli_error($unrecognized." is not a recognized option\n");
 }
 
 if ($options['help']) {
@@ -121,7 +122,8 @@ if (!empty($options['debug'])) {
 }
 
 if ($options['mode'] == 'getorphans') {
-    // If mode is orphan, scans the file system and records an orphan list to be further processed by "deleteorphans", or "moveorphans"
+    // If mode is orphan, scans the file system and records an orphan list to be further processed by "deleteorphans", or
+    // "moveorphans".
     $stats = [];
     if (empty($options['force-decompose'])) {
         // This is possible on usual volumes. If the script crashes, use --force-decompose option.
@@ -227,7 +229,7 @@ if ($options['mode'] == 'getorphans') {
         $j = 0;
         foreach ($filestodelete as $fpath) {
 
-            // Clean the trailing \n
+            // Clean the trailing \n.
             $fpath = rtrim($fpath, "\n\r");
 
             if (!file_exists($fpath)) {
@@ -287,7 +289,7 @@ if ($options['mode'] == 'getorphans') {
         $j = 0;
         foreach ($filestomove as $fpath) {
 
-            // Clean the trailing \n
+            // Clean the trailing \n.
             $fpath = rtrim($fpath, "\n\r");
 
             if (!file_exists($fpath)) {
@@ -296,7 +298,7 @@ if ($options['mode'] == 'getorphans') {
                 continue;
             }
 
-            // Prepare location
+            // Prepare location.
             $newpath = str_replace('filedir', 'filedirbak', $fpath);
             $newdir = dirname($newpath);
             if (!is_dir($newdir)) {
@@ -376,7 +378,16 @@ if ($options['mode'] == 'getorphans') {
     $stats->bycourses->components = [];
 
     // A counter object gives global counters (all files) and "by nature" partial results.
-    $counterfields = ['storagecount', 'storage', 'videostorage', 'imagestorage', 'appstorage', 'pdfstorage', 'bigfiles', 'bigfilesstorage'];
+    $counterfields = [
+        'storagecount',
+        'storage',
+        'videostorage',
+        'imagestorage',
+        'appstorage',
+        'pdfstorage',
+        'bigfiles',
+        'bigfilesstorage',
+    ];
 
     // Overal totalizer that sums everything.
     $stats->totalizer = filecheck_init_obj($counterfields);
@@ -387,7 +398,7 @@ if ($options['mode'] == 'getorphans') {
     // By component totalizers that sum one measurement per component type (all fileareas).
     $stats->componenttotalizers = [];
 
-    // One single record that sums all draft files
+    // One single record that sums all draft files.
     $stats->drafttotalizer = filecheck_init_obj($counterfields);
 
     // One single record that sums all other user files (persistant) that are NOT draft.
@@ -402,7 +413,7 @@ if ($options['mode'] == 'getorphans') {
             $hasdata = true;
         }
     } else {
-        // Multiple contexts
+        // Multiple contexts.
         foreach ($filestatsrs as $recordset) {
             filecheck_aggregate($recordset, $stats, $counterfields);
         }

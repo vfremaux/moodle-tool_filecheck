@@ -15,8 +15,9 @@
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
 /**
+ * Get context of the tool_filecheck plugin.
+ *
  * @package     tool_filecheck
- * @category    tool
  * @copyright   2016 Valery Fremaux <valery@gmail.com>
  * @license     http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
@@ -39,21 +40,21 @@ require_once(dirname(dirname(dirname(dirname(dirname(__FILE__))))).'/lib/clilib.
 
 // Now get cli options.
 
-list($options, $unrecognized) = cli_get_params(array('help' => false,
+list($options, $unrecognized) = cli_get_params(['help' => false,
                                                      'contextlevel' => false,
                                                      'instanceid' => false,
                                                      'host' => false,
-                                                     'debug' => false),
-                                               array('h' => 'help',
+                                                     'debug' => false],
+                                               ['h' => 'help',
                                                      'l' => 'contextlevel',
                                                      'i' => 'instanceid',
                                                      'H' => 'host',
-                                                     'd' => 'debug')
+                                                     'd' => 'debug']
                                                );
 
 if ($unrecognized) {
     $unrecognized = implode("\n ", $unrecognized);
-    cli_error($unrecognized. " is not a recognized option\n");
+    cli_error($unrecognized." is not a recognized option\n");
 }
 
 if ($options['help']) {

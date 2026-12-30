@@ -14,14 +14,32 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
+/**
+ * Renderer of the tool_filecheck plugin.
+ *
+ * @package tool_filecheck
+ * @copyright  2013 Barry Oosthuizen
+ * @license http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ */
+
 defined('MOODLE_INTERNAL') || die();
 
 // Abusive PSR12 rule : adds useless spaces in string concatenation.
 // phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceBefore
 // phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceAfter
 
+/**
+ * Tool filecheck renderer class.
+ */
 class tool_filecheck_renderer extends plugin_renderer_base {
 
+    /**
+     * Graphbar.
+     * @param mixed $value
+     * @param mixed $valuemax
+     * @param mixed $width
+     * @return mixed
+     */
     public function graphbar($value, $valuemax, $width = 300) {
         $str = '';
 
@@ -34,6 +52,11 @@ class tool_filecheck_renderer extends plugin_renderer_base {
         return $str;
     }
 
+    /**
+     * Format size.
+     * @param mixed $size
+     * @return mixed
+     */
     public function format_size($size) {
         if ($size < 100) {
             return $size;
@@ -50,7 +73,12 @@ class tool_filecheck_renderer extends plugin_renderer_base {
         return sprintf('%0.3fT', $size / FILECHECK_TERABYTE);
     }
 
-    function size_bar($size) {
+    /**
+     * Size bar.
+     * @param mixed $size
+     * @return mixed
+     */
+    public function size_bar($size) {
         $str = '<br/>';
 
         if ($size == 0) {
@@ -73,6 +101,11 @@ class tool_filecheck_renderer extends plugin_renderer_base {
         return $str;
     }
 
+    /**
+     * Format number.
+     * @param mixed $value
+     * @return mixed
+     */
     public function format_number($value) {
         if ($value == 0) {
             return '<span class="filecheck-null-value">'.$value.'</span>';
@@ -102,6 +135,10 @@ class tool_filecheck_renderer extends plugin_renderer_base {
         return print_tabs($rows, $view, null, null, true);
     }
 
+    /**
+     * Agregation select.
+     * @return mixed
+     */
     public function agregation_select() {
         $contextid = optional_param('contextid', null, PARAM_INT);
         $agregator = optional_param('agregateby', 'bymoduletype', PARAM_TEXT);
@@ -129,13 +166,17 @@ class tool_filecheck_renderer extends plugin_renderer_base {
         $urls[$commonurl.$sep.'agregateby=byinstance'] = get_string('byinstance', 'tool_filecheck');
 
         $str = '<span class="agregator">';
-        $select = new url_select($urls, $commonurl.'&agregateby='.$agregator, array('' => get_string('agregateby', 'tool_filecheck')));
+        $select = new url_select($urls, $commonurl.'&agregateby='.$agregator, ['' => get_string('agregateby', 'tool_filecheck')]);
         $str .= $this->output->render($select);
         $str .= '</span>';
 
         return $str;
     }
 
+    /**
+     * Sort select.
+     * @return mixed
+     */
     public function sort_select() {
         $contextid = optional_param('contextid', null, PARAM_INT);
         $agregator = optional_param('agregateby', 'bymoduletype', PARAM_TEXT);
@@ -162,13 +203,17 @@ class tool_filecheck_renderer extends plugin_renderer_base {
         $urls[$commonurl.$sep.'sortby=byqdesc'] = get_string('byqdesc', 'tool_filecheck');
 
         $str = '<span class="sortby">';
-        $select = new url_select($urls, $commonurl.'&sortby='.$sortby, array('' => get_string('sortby', 'tool_filecheck')));
+        $select = new url_select($urls, $commonurl.'&sortby='.$sortby, ['' => get_string('sortby', 'tool_filecheck')]);
         $str .= $this->output->render($select);
         $str .= '</span>';
 
         return $str;
     }
 
+    /**
+     * Context select.
+     * @return mixed
+     */
     public function context_select() {
         global $DB;
 
@@ -207,32 +252,48 @@ class tool_filecheck_renderer extends plugin_renderer_base {
         ";
         $topcontexts = $DB->get_records_sql($sql, [CONTEXT_COURSECAT]);
         if ($topcontexts) {
-            foreach($topcontexts as $ctx) {
+            foreach ($topcontexts as $ctx) {
                 $urls[$commonurl.'&contextid='.$ctx->id] = format_string($ctx->name);
             }
         }
 
         $str = '<span class="contextid">';
-        $select = new url_select($urls, $commonurl.'&contextid='.$contextid, array('' => get_string('topcontext', 'tool_filecheck')));
+        $select = new url_select($urls, $commonurl.'&contextid='.$contextid, ['' => get_string('topcontext', 'tool_filecheck')]);
         $str .= $this->output->render($select);
         $str .= '</span>';
 
         return $str;
     }
 
+    /**
+     * Orphan stats.
+     * @param array $stats
+     * @return mixed
+     */
     public function orphan_stats($stats) {
            $table = new html_table();
            $table->head = ['', get_string('orphans', 'tool_filecheck')];
            $table->width = '100%';
            $table->size = ['30%', '70%'];
            $table->data[] = [get_string('count', 'tool_filecheck'), $stats['count']];
-           $table->data[] = [get_string('orphansize', 'tool_filecheck'), $this->format_size($stats['bytesize']).' '.$this->size_bar($stats['bytesize'])];
+           $table->data[] = [
+               get_string('orphansize', 'tool_filecheck'),
+               $this->format_size($stats['bytesize']).' '.$this->size_bar($stats['bytesize']),
+           ];
 
             return html_writer::table($table);
     }
 }
 
+/**
+ * Tool filecheck cli renderer class.
+ */
 class tool_filecheck_cli_renderer {
+    /**
+     * Format size.
+     * @param mixed $size
+     * @return mixed
+     */
     public function format_size($size) {
         if ($size < 100) {
             return $size;

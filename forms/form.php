@@ -28,7 +28,7 @@ defined('MOODLE_INTERNAL') || die;
 // phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceBefore
 // phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceAfter
 
-require_once($CFG->libdir . '/formslib.php');
+require_once($CFG->libdir.'/formslib.php');
 
 /**
  * The form for editing the orphan files list settings.
@@ -38,7 +38,7 @@ require_once($CFG->libdir . '/formslib.php');
  */
 class tool_filecheck_orphans_form extends moodleform {
 
-    /** 
+    /**
      * Form definition
      */
     public function definition() {
@@ -53,8 +53,14 @@ class tool_filecheck_orphans_form extends moodleform {
 
         if ($filecount > 0) {
             $i = 0;
-            $selectalllink = '<span id="id_orphans_select_all_handle" class="btn btn-secondary">'.get_string('selectall', 'tool_filecheck').'</span>';
-            $unselectalllink = '<span id="id_orphans_unselect_all_handle" class="btn btn-secondary">'.get_string('unselectall', 'tool_filecheck').'</span>';
+            $selectalllink = '<span id="id_orphans_select_all_handle" class="btn btn-secondary">'.get_string(
+                'selectall',
+                'tool_filecheck'
+            ).'</span>';
+            $unselectalllink = '<span id="id_orphans_unselect_all_handle" class="btn btn-secondary">'.get_string(
+                'unselectall',
+                'tool_filecheck'
+            ).'</span>';
             $mform->addElement('static', 'selectall', $selectalllink.' '.$unselectalllink);
 
             foreach ($orphanedfiles as $file) {
@@ -66,19 +72,19 @@ class tool_filecheck_orphans_form extends moodleform {
                 $extension = $file['extension'];
 
                 $link = new moodle_url('/admin/tool/filecheck/file.php',
-                        array('filepath' => $filepath, 'filename' => $filename));
+                        ['filepath' => $filepath, 'filename' => $filename]);
                 $filelink = html_writer::link($link, $filename);
-                $header = html_writer::div($directory . $filepath);
-                $body = html_writer::div($name . $filelink);
+                $header = html_writer::div($directory.$filepath);
+                $body = html_writer::div($name.$filelink);
                 if (empty($extension)) {
                     $extensiondetails = '';
                 } else {
-                    $extensiondetails = html_writer::div($extensionheader . $extension);
+                    $extensiondetails = html_writer::div($extensionheader.$extension);
                 }
-                $footer = html_writer::div($size . $filesize);
-                $filedetails = html_writer::div($header . $body . $extensiondetails . $footer, 'filetrashdetails');
+                $footer = html_writer::div($size.$filesize);
+                $filedetails = html_writer::div($header.$body.$extensiondetails.$footer, 'filetrashdetails');
 
-                $mform->addElement('checkbox', 'orphan_' . $filekey, $i . '. ', $filedetails);
+                $mform->addElement('checkbox', 'orphan_'.$filekey, $i.'. ', $filedetails);
             }
 
             $mform->addElement('submit', 'submit', get_string('delete'), 'submit', null);
@@ -89,9 +95,9 @@ class tool_filecheck_orphans_form extends moodleform {
 
     /**
      * store_options
-     * 
+     *
      * Store selected options (files to delete) in the database
-     * 
+     *
      * @param object $data
      * @param array $indexedfiles
      * @return object $success
@@ -100,14 +106,14 @@ class tool_filecheck_orphans_form extends moodleform {
         global $DB, $USER;
 
         $markedfiles = get_object_vars($data);
-        $filestodelete = array();
+        $filestodelete = [];
 
         foreach ($markedfiles as $file => $todelete) {
             if ($file !== 'submit' && $file !== 'selectall') {
                 $filestodelete[] = substr($file, 7);
             }
         }
-        $files = array();
+        $files = [];
 
         foreach ($filestodelete as $key => $file) {
             if (empty($file)) {
@@ -117,7 +123,7 @@ class tool_filecheck_orphans_form extends moodleform {
             $key = $indexedfiles[$file];
             $filename = $key['filename'];
             $filepath = $key['filepath'];
-            $path = $filepath . '/' . $filename;
+            $path = $filepath.'/'.$filename;
             $files[] = $path;
         }
 

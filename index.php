@@ -15,10 +15,12 @@
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
 /**
+ * Index of the tool_filecheck plugin.
+ *
  * @package    tool_filecheck
- * @category   tool
  * @author     Valery Fremaux <valery.fremaux@gmail.com>
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ * @copyright  2013 Barry Oosthuizen
  */
 
 // Abusive PSR12 rule : adds useless spaces in string concatenation.
@@ -55,7 +57,16 @@ $stats->bycourses->totals = [];
 $stats->bycourses->components = [];
 
 // A counter object gives global counters (all files) and "by nature" partial results.
-$counterfields = ['storagecount', 'storage', 'videostorage', 'imagestorage', 'appstorage', 'pdfstorage', 'bigfiles', 'bigfilesstorage'];
+$counterfields = [
+    'storagecount',
+    'storage',
+    'videostorage',
+    'imagestorage',
+    'appstorage',
+    'pdfstorage',
+    'bigfiles',
+    'bigfilesstorage',
+];
 
 // Overal totalizer that sums everything.
 $stats->totalizer = filecheck_init_obj($counterfields);
@@ -66,7 +77,7 @@ $stats->coursetotalizers = [];
 // By component totalizers that sum one measurement per component type (all fileareas).
 $stats->componenttotalizers = [];
 
-// One single record that sums all draft files
+// One single record that sums all draft files.
 $stats->drafttotalizer = filecheck_init_obj($counterfields);
 
 // One single record that sums all other user files (persistant) that are NOT draft.
@@ -158,7 +169,20 @@ if ($hasdata) {
     if ($agregator == 'byinstance') {
 
         $table = new html_table();
-        $table->head = [$coursestr, $contextidstr, $componentstr, $instanceidstr, 'Q', $totalstr, $videostr, $imagestr, $appstr, $pdfstr, 'BfQ', $bigstr];
+        $table->head = [
+            $coursestr,
+            $contextidstr,
+            $componentstr,
+            $instanceidstr,
+            'Q',
+            $totalstr,
+            $videostr,
+            $imagestr,
+            $appstr,
+            $pdfstr,
+            'BfQ',
+            $bigstr,
+        ];
 
         foreach ($stats->bycourses->detail as $cid => $coursefiles) {
 
@@ -191,16 +215,16 @@ if ($hasdata) {
                 $row[] = $entry->appstorage;
                 $row[] = $entry->pdfstorage; // 9
                 $row[] = $entry->bigfiles;
-                $row[] = $entry->bigfilesstorage; //11
+                $row[] = $entry->bigfilesstorage; // 11
                 $table->data[] = $row;
             }
         }
 
         usort($table->data, 'sort_by_criteria_wide');
-        filecheck_postformat($table->data, [5,6,7,8,9,11], $renderer);
+        filecheck_postformat($table->data, [5, 6, 7, 8, 9, 11], $renderer);
 
     } else if ($agregator == 'bymoduletype') {
-        // By plugin type (component)
+        /* By plugin type (component) */
         $table = new html_table();
         $table->head = [$componentstr, 'Q', $totalstr, $videostr, $imagestr, $appstr, $pdfstr, 'BfQ', $bigstr];
 
@@ -219,10 +243,10 @@ if ($hasdata) {
         }
 
         usort($table->data, 'sort_by_criteria');
-        filecheck_postformat($table->data, [2,3,4,5,6,8], $renderer);
+        filecheck_postformat($table->data, [2, 3, 4, 5, 6, 8], $renderer);
 
     } else if ($agregator == 'bycourse') {
-        // By plugin type (component)
+        /* By plugin type (component) */
         $table = new html_table();
         $table->head = [$coursestr, 'Q', $totalstr, $videostr, $imagestr, $appstr, $pdfstr, 'BfQ', $bigstr];
 
@@ -241,10 +265,10 @@ if ($hasdata) {
         }
 
         usort($table->data, 'sort_by_criteria');
-        filecheck_postformat($table->data, [2,3,4,5,6,8], $renderer);
+        filecheck_postformat($table->data, [2, 3, 4, 5, 6, 8], $renderer);
 
     } else {
-        // By plugin coursetype (component)
+        /* By plugin coursetype (component) */
         $table = new html_table();
         $table->head = [$componentstr, 'Q', $totalstr, $videostr, $imagestr, $appstr, $pdfstr, 'BfQ', $bigstr];
 
@@ -285,7 +309,7 @@ if ($hasdata) {
         }
 
         usort($table->data, 'sort_by_criteria');
-        filecheck_postformat($table->data, [2,3,4,5,6,8], $renderer);
+        filecheck_postformat($table->data, [2, 3, 4, 5, 6, 8], $renderer);
     }
 
     echo $OUTPUT->heading(get_string('detail', 'tool_filecheck'));

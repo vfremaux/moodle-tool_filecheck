@@ -95,3 +95,8 @@ Coding style: the JavaScript modules now pass the Moodle eslint checks.
 
 Security: the list of files to delete is now decoded with unserialize_array(), so that no object can be instantiated from the
 serialized data.
+
+=============== 2025043000 (X.X.0005) :
+
+Coding style: phpcs and phpmd fixes (docblocks, short arrays, language strings order, unused variables...). No
+functional change.

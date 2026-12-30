@@ -16,7 +16,7 @@
 
 /**
  * File containing report_filetrash class
- * @package    report_filetrash
+ * @package    tool_filecheck
  * @copyright  2013 Barry Oosthuizen
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
@@ -57,8 +57,12 @@ class comparator {
      */
     public $orphanedfiles;
 
+    /** @var mixed Invalidatedbysize. */
     public $invalidatedbysize;
 
+    /**
+     * Constructor.
+     */
     public function __construct() {
         $this->orphanedfiles = [];
         $this->directoryfiles = [];
@@ -66,6 +70,10 @@ class comparator {
         $this->invalidatedbysize = false;
     }
 
+    /**
+     * Standard initialization.
+     * @param array $stats
+     */
     public function init(&$stats) {
         $this->dbfiles = $this->get_current_files();
         $this->get_directory_files();
@@ -73,6 +81,9 @@ class comparator {
         $this->get_orphaned_files($stats);
     }
 
+    /**
+     * Init files.
+     */
     public function init_files() {
         $this->get_directory_files($this->directoryfiles);
     }
@@ -88,11 +99,11 @@ class comparator {
         $branches = glob($rootdir.'/*');
         $filecount = 0;
 
-        $OUTPUTFILE = false;
+        $outputfile = false;
         if (!empty($options['output'])) {
             // Recreate the output file empty.
-            if ($OUTPUTFILE = fopen($options['output'], 'w')) {
-                fclose($OUTPUTFILE);
+            if ($outputfile = fopen($options['output'], 'w')) {
+                fclose($outputfile);
             }
         }
 
@@ -113,8 +124,8 @@ class comparator {
                             new RecursiveDirectoryIterator($branch), RecursiveIteratorIterator::CHILD_FIRST);
 
             if (!empty($options['output'])) {
-                // append the branch.
-                $OUTPUTFILE = fopen($options['output'], 'a');
+                // Append the branch.
+                $outputfile = fopen($options['output'], 'a');
             }
 
             $i = 0;
@@ -126,7 +137,7 @@ class comparator {
                     $mime = $this->get_mime_type($file, $path);
 
                     if (strlen($file) < 32) {
-                        // Not a moodle filedir record (some other file)
+                        /* Not a moodle filedir record (some other file) */
                         continue;
                     }
 
@@ -149,13 +160,13 @@ class comparator {
                             $stats['bytes'] += $bytes / 1024;
                         }
 
-                        if ($OUTPUTFILE) {
-                            fputs($OUTPUTFILE, $path.'/'.$file."\n");
+                        if ($outputfile) {
+                            fputs($outputfile, $path.'/'.$file."\n");
                         }
                         if (@$stats['count'] <= 64000 && !$this->invalidatedbysize) {
                             $this->orphanedfiles[$file] = $filerec;
                         } else {
-                            if (!$this->invalidatedbysize && !$OUTPUTFILE) {
+                            if (!$this->invalidatedbysize && !$outputfile) {
                                 $this->orphanedfiles = [];
                                 echo "Oversizing... too may files. Use --output option to get the result in a file.";
                                 $this->invalidatedbysize = true;
@@ -166,8 +177,8 @@ class comparator {
                 }
             }
 
-            if ($OUTPUTFILE) {
-                fclose($OUTPUTFILE);
+            if ($outputfile) {
+                fclose($outputfile);
             }
 
             // Free some memory.
@@ -179,6 +190,12 @@ class comparator {
         echo "\n";
     }
 
+    /**
+     * Print progress.
+     * @param mixed $done
+     * @param mixed $total
+     * @param array $stats
+     */
     public function print_progress($done, $total = 0, $stats = []) {
         if ($total == 0) {
             return;
@@ -191,7 +208,7 @@ class comparator {
         }
         $perc = round(($done * 100) / $total);
         $bar = round(($width * $perc) / 100);
-        echo sprintf("%s%%[%s>%s]%s\r", $perc, str_repeat("=", $bar), str_repeat(" ", $width-$bar), $info);
+        echo sprintf("%s%%[%s>%s]%s\r", $perc, str_repeat("=", $bar), str_repeat(" ", $width - $bar), $info);
     }
 
     /**
@@ -211,19 +228,19 @@ class comparator {
                 $bytes = (string) $fileinfo->getSize();
                 $mime = $this->get_mime_type($file, $path);
 
-                $filenames[$file] = array(
+                $filenames[$file] = [
                     'filename' => $file,
                     'filepath' => $path,
                     'filesize' => $bytes,
-                    'extension' => $mime
-                );
+                    'extension' => $mime,
+                ];
             }
         }
     }
 
     /**
      * Get the mime type for this file
-     * 
+     *
      * @param string $file
      * @param string $path
      */
@@ -231,7 +248,7 @@ class comparator {
         $showmimetype = get_config('tool_filecheck', 'showfileinfo');
 
         if ($showmimetype) {
-            $pathfile = glob($path . '/' . $file);
+            $pathfile = glob($path.'/'.$file);
             $finfo = finfo_open(FILEINFO_MIME_TYPE);
             $mime = (string)finfo_file($finfo, $pathfile[0]);
             return $mime;
@@ -247,7 +264,7 @@ class comparator {
     private function get_directory_files() {
         global $CFG;
 
-        $directory = $CFG->dataroot . '/filedir';
+        $directory = $CFG->dataroot.'/filedir';
         $this->get_files($directory, $this->directoryfiles);
     }
 
@@ -263,7 +280,7 @@ class comparator {
         if (!empty($directory)) {
             $this->get_files($directory, $this->backupfiles);
         } else {
-            $files = array();
+            $files = [];
         }
     }
 
@@ -279,7 +296,7 @@ class comparator {
         $dbfiles = $DB->get_recordset_sql('SELECT DISTINCT contenthash, filesize FROM {files} WHERE filesize > 0 ');
         foreach ($dbfiles as $file) {
             $filename = $file->contenthash;
-            $this->dbfiles[$filename] = array('filename' => $filename, 'filesize' => $file->filesize);
+            $this->dbfiles[$filename] = ['filename' => $filename, 'filesize' => $file->filesize];
         }
         $dbfiles->close();
     }
@@ -292,7 +309,7 @@ class comparator {
      * @return array $indexedorphans
      */
     private function get_orphaned_files(&$stats) {
-        $indexedorphans = array();
+        $indexedorphans = [];
 
         $ignoreautomatedbackupfolder = get_config('tool_filecheck', 'ignoreautomatedbackupfolder');
         if (empty($ignoreautomatedbackupfolder)) {
@@ -316,12 +333,12 @@ class comparator {
 
             $stats['count']++;
             $stats['bytesize'] += $orphan['filesize'];
-            $indexedorphans[$i] = array(
+            $indexedorphans[$i] = [
                 'filename' => $orphan['filename'],
                 'filepath' => $orphan['filepath'],
                 'filesize' => $orphan['filesize'],
                 'extension' => $orphan['extension'],
-                'filekey' => $i);
+                'filekey' => $i];
         }
         return $indexedorphans;
     }

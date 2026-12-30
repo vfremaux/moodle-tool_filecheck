@@ -15,10 +15,12 @@
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
 /**
+ * Library functions of the tool_filecheck plugin.
+ *
  * @package    tool_filecheck
- * @category   tool
  * @author     Valery Fremaux <valery.fremaux@gmail.com>
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ * @copyright  2013 Barry Oosthuizen
  */
 
 // Abusive PSR12 rule : adds useless spaces in string concatenation.
@@ -83,8 +85,8 @@ function checkfiles_all_files($from = 0, $fromdate = 0, $plugins = '', $limit = 
 
     $fs = get_file_storage();
 
-    $failures = array();
-    $good = array();
+    $failures = [];
+    $good = [];
     $directories = 0;
     $firstindex = 0;
     $lastindex = 0;
@@ -134,9 +136,14 @@ function checkfiles_all_files($from = 0, $fromdate = 0, $plugins = '', $limit = 
         $allfiles->close();
     }
 
-    return array(count($good), $failures, $directories, $firstindex, $lastindex, $overfiles, $storedsize, $physicalstoredsize);
+    return [count($good), $failures, $directories, $firstindex, $lastindex, $overfiles, $storedsize, $physicalstoredsize];
 }
 
+/**
+ * Filecheck init obj.
+ * @param array $registers
+ * @return mixed
+ */
 function filecheck_init_obj($registers) {
 
     $totalizer = new StdClass();
@@ -148,6 +155,11 @@ function filecheck_init_obj($registers) {
     return $totalizer;
 }
 
+/**
+ * Filecheck add obj.
+ * @param mixed $toobject
+ * @param mixed $totalizer
+ */
 function filecheck_add_obj(&$toobject, $totalizer) {
     foreach ($totalizer as $reg => $value) {
         if (isset($toobject->$reg)) {
@@ -174,7 +186,6 @@ function filecheck_get_filestats_recordset($contextid = null, $exactcontext = fa
             $params = [1];
         } else {
             if (!$exactcontext) {
-                // $likepath = $DB->sql_like('path', ':path');
                 $likepath = ' ctx.path LIKE ? ';
                 $params = [$startpath.'/%'];
                 $contextclause = ' AND '.$likepath;
@@ -207,9 +218,9 @@ function filecheck_get_filestats_recordset($contextid = null, $exactcontext = fa
 
 /**
  * store_options
- * 
+ *
  * Store selected options (files to delete) in the database
- * 
+ *
  * @param object $data
  * @param array $indexedfiles
  * @return object $success
@@ -217,10 +228,10 @@ function filecheck_get_filestats_recordset($contextid = null, $exactcontext = fa
 function filecheck_cli_store_options($indexedfiles) {
     global $DB, $USER;
 
-    $files = array();
+    $files = [];
 
     foreach ($indexedfiles as $key => $file) {
-        $path = $file['filepath'] . '/' . $file['filename'];
+        $path = $file['filepath'].'/'.$file['filename'];
         $files[] = $path;
     }
 
@@ -243,6 +254,11 @@ function filecheck_cli_store_options($indexedfiles) {
     return $success;
 }
 
+/**
+ * Tool filecheck cli format size.
+ * @param mixed $size
+ * @return mixed
+ */
 function tool_filecheck_cli_format_size($size) {
     if ($size < 100) {
         return $size;
@@ -299,7 +315,7 @@ function filecheck_aggregate($filestatsrs, &$stats, $counterfields) {
         }
 
         // Add counter inputs.
-        $fs->storagecount = 1; // one file per record.
+        $fs->storagecount = 1; // One file per record.
         $fs->storage = $fs->filesize;
         if (preg_match('/pdf$/i', $fs->mimetype)) {
             $fs->pdfstorage = $fs->filesize;
@@ -352,7 +368,7 @@ function filecheck_aggregate($filestatsrs, &$stats, $counterfields) {
             filecheck_add_obj($stats->bycourses->components[$cid][$fs->component], $fs);
         }
 
-        // By component (all courses)
+        /* By component (all courses) */
         if (array_key_exists($fs->component, $stats->componenttotalizers)) {
             filecheck_add_obj($stats->componenttotalizers[$fs->component], $fs);
         } else {
@@ -390,6 +406,12 @@ function filecheck_get_subcontexts($contextid) {
     return $subcontexts;
 }
 
+/**
+ * Sort by criteria.
+ * @param mixed $a
+ * @param mixed $b
+ * @return mixed
+ */
 function sort_by_criteria($a, $b) {
     $sort = optional_param('sortby', '', PARAM_TEXT);
 
@@ -431,6 +453,12 @@ function sort_by_criteria($a, $b) {
     return 0;
 }
 
+/**
+ * Sort by criteria wide.
+ * @param mixed $a
+ * @param mixed $b
+ * @return mixed
+ */
 function sort_by_criteria_wide($a, $b) {
     $sort = optional_param('sortby', '', PARAM_TEXT);
 
@@ -472,6 +500,12 @@ function sort_by_criteria_wide($a, $b) {
     return 0;
 }
 
+/**
+ * Filecheck postformat.
+ * @param mixed $table
+ * @param array $ixs
+ * @param mixed $renderer
+ */
 function filecheck_postformat(&$table, $ixs, $renderer) {
     foreach ($ixs as $ix) {
         foreach ($table as &$row) {

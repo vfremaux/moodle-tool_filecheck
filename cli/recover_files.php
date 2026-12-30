@@ -22,7 +22,6 @@
  * filesets and copy it back into moodledata.
  *
  * @package     tool_filecheck
- * @category    tool
  * @copyright   2016 Valery Fremaux <valery@gmail.com>
  * @license     http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
@@ -48,25 +47,25 @@ require_once(dirname(dirname(dirname(dirname(dirname(__FILE__))))).'/lib/clilib.
 
 // Now get cli options.
 
-list($options, $unrecognized) = cli_get_params(array('help' => false,
+list($options, $unrecognized) = cli_get_params(['help' => false,
                                                      'contextid' => false,
                                                      'host' => false,
                                                      'debug' => false,
                                                      'verbose' => false,
                                                      'run' => false,
-                                                     'limit' => false),
-                                               array('h' => 'help',
+                                                     'limit' => false],
+                                               ['h' => 'help',
                                                      'c' => 'contextid',
                                                      'H' => 'host',
                                                      'r' => 'run',
                                                      'd' => 'debug',
                                                      'v' => 'verbose',
-                                                     'l' => 'limit')
+                                                     'l' => 'limit']
                                                );
 
 if ($unrecognized) {
     $unrecognized = implode("\n ", $unrecognized);
-    cli_error($unrecognized. " is not a recognized option\n");
+    cli_error($unrecognized." is not a recognized option\n");
 }
 
 if ($options['help']) {
@@ -166,11 +165,11 @@ $filesrecs = $DB->get_records_select('files', $select, ['contextid' => $context-
 
 $report = recover_files($filesrecs, $recover_locations, $options, $C, $R, $F);
 
-// Get all sub contexts
+// Get all sub contexts.
 $select = ' path LIKE ? ';
 $subcontexts = $DB->get_records_select('context', $select, [$context->path.'/%']);
 
-// Process subcontexts
+// Process subcontexts.
 if (!empty($subcontexts)) {
     $subcount = count($subcontexts);
 
@@ -222,15 +221,15 @@ echo "\n";
 echo "Done.\n";
 exit(0);
 
-// functions
+// Functions.
 
 /**
  * Recover file from some absolute locations in server.
  * @param $filerecs files to recover (as DB recs)
- * @param $recover_locations (as absolute paths in server)
+ * @param $recoverlocations (as absolute paths in server)
  * @param $options script options
  */
-function recover_files($filerecs, $recover_locations, $options, &$C, &$R, &$F) {
+function recover_files($filerecs, $recoverlocations, $options, &$c, &$R, &$F) {
     global $CFG;
 
     if (empty($filerecs) && !empty($options['verbose'])) {
@@ -240,7 +239,7 @@ function recover_files($filerecs, $recover_locations, $options, &$C, &$R, &$F) {
 
     $report = '';
     $filestorecover = count($filerecs);
-    $C += $filestorecover;
+    $c += $filestorecover;
     $r = 0;
     $f = 0;
 
@@ -257,8 +256,8 @@ function recover_files($filerecs, $recover_locations, $options, &$C, &$R, &$F) {
             continue;
         }
 
-        // File is NOT in repo, try recover locations
-        foreach ($recover_locations as $recloc) {
+        // File is NOT in repo, try recover locations.
+        foreach ($recoverlocations as $recloc) {
             $reclocfile = $recloc.'/'.$dir1.'/'.$dir2.'/'.$contenthash;
             if (file_exists($reclocfile)) {
                 if (!empty($options['run'])) {

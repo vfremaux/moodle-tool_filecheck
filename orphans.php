@@ -29,9 +29,9 @@
 // phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceAfter
 
 require_once('../../../config.php');
-require_once($CFG->libdir . '/adminlib.php');
-require_once($CFG->dirroot . '/admin/tool/filecheck/forms/form.php');
-require_once($CFG->dirroot . '/admin/tool/filecheck/classes/compare.php');
+require_once($CFG->libdir.'/adminlib.php');
+require_once($CFG->dirroot.'/admin/tool/filecheck/forms/form.php');
+require_once($CFG->dirroot.'/admin/tool/filecheck/classes/compare.php');
 
 $confirmdelete = optional_param('confirmdelete', null, PARAM_TEXT);
 
@@ -42,7 +42,7 @@ require_capability('moodle/site:config', $context);
 raise_memory_limit(MEMORY_HUGE);
 
 if ($confirmdelete) {
-    $deleteurl = new moodle_url('/admin/tool/filecheck/deleteorphans.php', array('confirmdelete' => $confirmdelete));
+    $deleteurl = new moodle_url('/admin/tool/filecheck/deleteorphans.php', ['confirmdelete' => $confirmdelete]);
     redirect($deleteurl);
 }
 
@@ -67,7 +67,7 @@ $report = new tool_filecheck\comparator($stats);
 
 echo $renderer->orphan_stats($stats);
 
-$customdata = array('orphanedfiles' => $report->orphanedfiles);
+$customdata = ['orphanedfiles' => $report->orphanedfiles];
 $form = new tool_filecheck_orphans_form(null, $customdata);
 
 if ($form->is_submitted()) {
@@ -75,9 +75,9 @@ if ($form->is_submitted()) {
     // Stores in DB as there may be many many much entries to just pass it by url.
     $cache = $form->store_options($data, $report->orphanedfiles);
     $filestodelete = unserialize_array($cache->filestodelete);
-    $confirmurl = new moodle_url('/admin/tool/filecheck/deleteorphans.php', array(
+    $confirmurl = new moodle_url('/admin/tool/filecheck/deleteorphans.php', [
         'confirmdelete' => true,
-        'cacheid' => $cache->id));
+        'cacheid' => $cache->id]);
     echo html_writer::tag('p', get_string('confirm_delete', 'tool_filecheck'));
     $i = 0;
     foreach ($filestodelete as $key => $file) {
@@ -85,7 +85,7 @@ if ($form->is_submitted()) {
             continue;
         }
         $i++;
-        echo html_writer::tag('p', $i . '. ' . $file);
+        echo html_writer::tag('p', $i.'. '.$file);
     }
     echo $OUTPUT->single_button($confirmurl, get_string('delete'));
 

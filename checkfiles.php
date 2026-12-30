@@ -15,10 +15,12 @@
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
 /**
+ * Checkfiles of the tool_filecheck plugin.
+ *
  * @package    tool_filecheck
- * @category   tool
  * @author     Valery Fremaux <valery.fremaux@gmail.com>
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ * @copyright  2013 Barry Oosthuizen
  */
 
 // Abusive PSR12 rule : adds useless spaces in string concatenation.
@@ -77,7 +79,10 @@ if ($confirm) {
     echo get_string('goodfiles', 'tool_filecheck').': <span style="color:green">'.$goodcount.'</span><br/><br/>';
     echo get_string('storedsize', 'tool_filecheck').': <span style="color:green">'.($storedsize).'</span><br/><br/>';
     $color = ($storedsize == $physicalstoredsize) ? 'green' : 'orange';
-    echo get_string('physicalstoredsize', 'tool_filecheck').': <span style="color:'.$color.'">'.($physicalstoredsize).'</span><br/><br/>';
+    echo get_string(
+        'physicalstoredsize',
+        'tool_filecheck'
+    ).': <span style="color:'.$color.'">'.($physicalstoredsize).'</span><br/><br/>';
     echo get_string('firstindex', 'tool_filecheck').': <span style="color:green">'.$firstindex.'</span><br/><br/>';
     echo get_string('lastindex', 'tool_filecheck').': <span style="color:green">'.$lastindex.'</span><br/><br/>';
     echo get_string('overfiles', 'tool_filecheck').': <span style="color:green">'.$overfiles.'</span><br/><br/>';
@@ -95,7 +100,7 @@ if ($confirm) {
             if ($cleanup) {
                 // Fix only if cleanup was asked for.
                 // Cleanup will only affect filtered plugins.
-                $DB->delete_records('files', array('id' => $f->id));
+                $DB->delete_records('files', ['id' => $f->id]);
                 mtrace('File record removed');
             }
             mtrace('');

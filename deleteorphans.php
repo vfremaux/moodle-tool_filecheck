@@ -29,7 +29,7 @@
 // phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceAfter
 
 require_once('../../../config.php');
-require_once($CFG->libdir . '/adminlib.php');
+require_once($CFG->libdir.'/adminlib.php');
 require_once($CFG->dirroot.'/admin/tool/filecheck/classes/files.php');
 
 $confirmdelete = optional_param('confirmdelete', false, PARAM_BOOL);

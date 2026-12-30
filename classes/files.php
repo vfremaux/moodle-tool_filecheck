@@ -46,9 +46,9 @@ class orphan_files {
 
         $sesskey = sesskey();
 
-        $params = array(
+        $params = [
             'userid' => $USER->id,
-            'sessionid' => $sesskey);
+            'sessionid' => $sesskey];
 
         $cachedrecord = $DB->get_record('tool_filecheck', $params);
 
@@ -57,7 +57,7 @@ class orphan_files {
         }
 
         $filestodelete = unserialize_array($cachedrecord->filestodelete);
-        $errors = array();
+        $errors = [];
         foreach ($filestodelete as $key => $path) {
             if ($path === '/') {
                 continue;

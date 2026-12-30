@@ -48,8 +48,8 @@ function xmldb_tool_filecheck_upgrade($oldversion) {
         $table->add_field('deleted', XMLDB_TYPE_INTEGER, '1', null, XMLDB_NOTNULL, null, 0);
 
         // Adding keys to table local_shop.
-        $table->add_key('primary', XMLDB_KEY_PRIMARY, array('id'));
-        $table->add_index('usersessid_ix', XMLDB_KEY_UNIQUE, array('userid, sessionid'));
+        $table->add_key('primary', XMLDB_KEY_PRIMARY, ['id']);
+        $table->add_index('usersessid_ix', XMLDB_KEY_UNIQUE, ['userid, sessionid']);
 
         // Conditionally launch create table for local_shop.
         if (!$dbman->table_exists($table)) {
